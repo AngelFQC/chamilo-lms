@@ -7,11 +7,15 @@ declare(strict_types=1);
 namespace Chamilo\CoreBundle\Repository;
 
 use Chamilo\CoreBundle\Entity\ConferenceMeeting;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * @extends ServiceEntityRepository<ConferenceMeeting>
+ *
  * Repository for the ConferenceMeeting entity.
  */
 class ConferenceMeetingRepository extends ServiceEntityRepository
@@ -116,7 +120,7 @@ class ConferenceMeetingRepository extends ServiceEntityRepository
             ->set('m.status', 0)
             ->set('m.closedAt', ':closedAt')
             ->where('m.id = :id')
-            ->setParameter('closedAt', $closedAt)
+            ->setParameter('closedAt', DateTimeImmutable::createFromInterface($closedAt), Types::DATETIME_IMMUTABLE)
             ->setParameter('id', $id)
             ->getQuery()
             ->execute()
